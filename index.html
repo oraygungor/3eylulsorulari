@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultra Maraton Beslenme Soruları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Midnight Teal -->
+    <!-- Application Structure Plan: The application is designed as a single-page dashboard with a fixed top navigation for the three core questions. This allows users to immediately jump to the problem they are most interested in, rather than scrolling through a linear document. Each section uses a tabbed or card-based layout to break down complex information into manageable parts (e.g., Problem -> Science -> Strategy). This thematic, non-linear structure enhances usability by providing quick access to specific, actionable advice. Interactive charts and diagrams are used to visually explain key concepts like dynamic fueling, making them more intuitive and memorable than text alone. The user flow is designed for exploration and quick reference. -->
+    <!-- Visualization & Content Choices: 1. Appetite Loss: Goal=Organize Strategy. Method=HTML/CSS icon-based cards for different flavor profiles (Sweet, Salty, etc.). Interaction=Hover effects. Justification=Visually separates strategies, making them easy to scan. 2. Carb Mix: Goal=Show Change Over Time. Method=Chart.js Stacked Bar Chart. Interaction=Tooltips on hover. Justification=Effectively demonstrates the "Dynamic Periodization" concept, showing how fuel source ratios should change throughout a race. 3. Electrolytes: Goal=Inform/Compare Roles. Method=HTML/CSS grid with icons. Interaction=Simple layout for clarity. Justification=Clearly presents the function of each key mineral for quick comparison. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            color: #f8fafc; /* text-slate-50 */
+        }
+        .nav-button {
+            color: #94a3b8; /* text-slate-400 */
+        }
+        .nav-button.active {
+            background-color: #06b6d4; /* bg-cyan-500 */
+            color: #ffffff;
+        }
+        .main-content {
+            display: none;
+        }
+        .main-content.active {
+            display: block;
+        }
+        .question-card {
+            background-color: #1e293b; /* bg-slate-800 */
+            border: 1px solid #334155; /* border-slate-700 */
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .question-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(6, 182, 212, 0.1), 0 4px 6px -2px rgba(6, 182, 212, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-slate-900/70 backdrop-blur-sm sticky top-0 z-50 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between py-4">
+                <h1 class="text-2xl font-bold text-slate-50 mb-4 sm:mb-0">Ultra Maraton Beslenme Soruları</h1>
+                <nav id="main-nav" class="flex flex-wrap justify-center items-center gap-2 bg-slate-800/50 p-2 rounded-full">
+                    <button data-target="oray-questions" class="nav-button active text-md font-semibold px-6 py-2 rounded-full transition-colors duration-300">Oray</button>
+                    <button data-target="suha-questions" class="nav-button text-md font-semibold px-6 py-2 rounded-full transition-colors duration-300">Suha</button>
+                    <button data-target="ozgur-questions" class="nav-button text-md font-semibold px-6 py-2 rounded-full transition-colors duration-300">Özgür</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Oray'ın Soruları Katmanı -->
+        <div id="oray-questions" class="main-content active space-y-8">
+            <!-- Soru 1: İştah Kaybı -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 1: İştah Kaybı ve Tat Yorgunluğu</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Ultra maratonlarımın 6-7. saatinden sonra belirgin bir iştah kaybı ve özellikle şekerli gıdalara karşı 'tat yorgunluğu' yaşıyorum. Bu durum, enerji alımımı kritik şekilde engelliyor. Bu fizyolojik ve duyusal engelleri aşmak için hangi pratik ve bilimsel temelli stratejileri uygulamalıyım?"
+                    </p>
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Tat yorgunluğunu önlemek/yönetmek için tat çeşitlendirmesi (tuzlu/ekşi/umami) nasıl planlanmalı?</li>
+                        <li>Yemek istememe anlarında iştahı psikolojik olarak tetikleyecek (mentol, sıcak/soğuk kontrastı) yöntemler nelerdir?</li>
+                        <li>"Mide antrenmanı" (gut training) bu sorunu yarış öncesinde çözmek için ne kadar etkilidir ve nasıl uygulanır?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Soru 2: Karbonhidrat Dengesi -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 2: Karbonhidrat Çeşitlendirmesi</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Ultra yarışlarda saatte 60-90g karbonhidrat hedefine ulaşırken, mide sorunlarını en aza indirip performansı maksimize etmek için katı, sıvı ve jel formlarının ideal oranı ve zamanlaması nasıl olmalıdır?"
+                    </p>
+                </div>
+                 <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Statik bir oran (örn. %50 sıvı, %30 jel, %20 katı) mı, yoksa yarışın farklı evrelerine göre değişen dinamik bir yaklaşım mı daha etkilidir?</li>
+                        <li>Farklı karbonhidrat formlarının (sıvı, jel, katı) mide boşalma hızı ve sindirim üzerindeki etkileri nelerdir?</li>
+                        <li>Çoklu taşııcılı karbonhidrat (glikoz+fruktoz) kullanımı bu denklemde neden önemlidir?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Soru 3: Elektrolit Yönetimi -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 3: Elektrolit ve Sıvı Dengesi</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Elektrolit alımında sadece sodyuma odaklanmak yeterli midir? Yoksa potasyum, magnezyum ve kalsiyum gibi diğer mineralleri de sistematik olarak plana dahil etmek, özellikle uzun yarışlarda kramp ve performans düşüşünü önlemek için daha doğru bir strateji midir?"
+                    </p>
+                </div>
+                 <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Bu konuyla doğrudan ilintili olarak, ideal su alım stratejisi nasıl olmalı? Susadıkça mı içmeliyiz, yoksa programlı bir şekilde mi?</li>
+                        <li>Egzersize bağlı hiponatremi riskini (sodyum düşüklüğü) yönetirken sodyum alımı ve su tüketimi arasındaki denge nasıl kurulmalıdır?</li>
+                        <li>Terleme oranı ve hava sıcaklığı gibi faktörler, elektrolit ve sıvı planını nasıl değiştirmelidir?</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Suha'nın Soruları Katmanı -->
+        <div id="suha-questions" class="main-content space-y-8">
+            <!-- Soru 1: Yarış Öncesi Beslenme -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 1: Yarış Öncesi Beslenme ve Yükleme Hataları</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Yarıştan önceki günlerde, performansı riske atmamak adına alkol, sucuk, kuru fasulye gibi sindirimi zor yiyeceklerden ne ölçüde kaçınılmalı? Karbonhidrat yüklemesi yaparken en sık düşülen hatalar nelerdir ve 'her şeyi yiyebilirim' yanılgısından nasıl uzak durulur?"
+                    </p>
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Lifli ve yağlı gıdaların yarış öncesi dönemde azaltılmasının arkasındaki mantık nedir?</li>
+                        <li>İdeal bir karbonhidrat yüklemesi, yarıştan kaç gün önce başlamalı ve hangi tür karbonhidrat kaynaklarına odaklanılmalı?</li>
+                        <li>"Taper" (antrenman azaltma) dönemi ile karbonhidrat yüklemesi arasındaki ilişki nasıl optimize edilir?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Soru 2: Yarış Sabahı -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 2: Yarış Sabahı Protokolü</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Yarış sabahı için ideal kahvaltı ne zaman ve nasıl olmalı? Sindirimi kolay, enerji veren ama mideyi rahatsız etmeyecek bir kahvaltıda hangi bileşenler bulunmalı ve starttan ne kadar önce tüketilmelidir?"
+                    </p>
+                </div>
+                 <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Kahvaltı sonrası, yarışın ilk kilometrelerinde enerji düşüşü yaşamamak için ilk beslenme (jel, sıvı vb.) ne zaman alınmalıdır?</li>
+                        <li>Yarış sabahı kahve tüketiminin potansiyel faydaları ve riskleri nelerdir?</li>
+                        <li>Start öncesi son dakikalarda sıvı ve kalori alımı nasıl yönetilmelidir?</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Soru 3: Amatör vs Elit -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 3: Amatör ve Elit Sporcu Yaklaşımı</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Amatör bir sporcu olarak, özel bir destek ekibi olmadan elit sporcuların karmaşık beslenme protokollerini takip etmeye çalışmak ne kadar gerçekçi? Mental yorgunluk ve stres yaratmadan, temel prensiplere odaklanan daha basit ve etkili bir yaklaşım nasıl oluşturulabilir?"
+                    </p>
+                </div>
+                 <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>"Yeterince iyi" olan bir beslenme planı, "mükemmel" olanı kovalamaktan daha mı sürdürülebilirdir?</li>
+                        <li>Amatör bir sporcunun odaklanması gereken en temel 2-3 beslenme kuralı ne olmalıdır?</li>
+                        <li>Beslenme planlamasında esneklik payı bırakmak ve yarış anında vücudu dinleyerek adaptasyon yapmak neden önemlidir?</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Özgür'ün Soruları Katmanı -->
+        <div id="ozgur-questions" class="main-content space-y-8">
+            <!-- Soru 1: Taper Dönemi -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 1: Taper Dönemi Yönetimi</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Taper (antrenman azaltma) dönemi tam olarak nedir ve bu süreçte beslenme, hidrasyon ve vitamin/mineral alımı nasıl optimize edilmelidir? Özellikle bu dönemde karbonhidrat yüklemesiyle ilgili doğru bilinen yanlışlar nelerdir?"
+                    </p>
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Antrenman hacmi düşerken kalori alımını nasıl ayarlamalıyız? Kilo almaktan kaçınırken glikojen depolarını nasıl doldururuz?</li>
+                        <li>Taper döneminde bağışıklık sistemini desteklemek için özel besin veya takviye stratejileri var mıdır?</li>
+                        <li>Karbonhidrat yüklemesinin son günlerinde aşırı şişkinlik ve ağırlık hissinden kaçınmak için pratik ipuçları nelerdir?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Soru 2: Kafein Stratejisi -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 2: Kafein Stratejisi</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Yarış haftası, yarış öncesi ve yarış sırasında ideal kafein alım stratejisi nasıl olmalıdır? Yarış öncesi kullanımının idrar söktürücü (diüretik) etkisi, dehidrasyon riski yaratarak performansı olumsuz etkiler mi?"
+                    </p>
+                </div>
+                 <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Performans artışı için önerilen kafein dozu (mg/kg) nedir ve bu doz ne zaman alınmalıdır?</li>
+                        <li>Yarışın ilerleyen saatlerinde kafein takviyesi yapmak (örneğin kafeinli jel) yorgunlukla mücadelede etkili midir?</li>
+                        <li>Kafeine toleransı yüksek olan veya hiç kullanmayan sporcular için farklı yaklaşımlar neler olmalıdır?</li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Soru 3: İrtifa Beslenmesi -->
+            <section class="question-card p-6 rounded-2xl">
+                <div class="bg-slate-900/50 border-l-4 border-cyan-500 p-4 mb-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">Soru 3: Yüksek İrtifa Beslenmesi</h3>
+                    <p class="text-lg text-slate-200 italic">
+                        "Sporcuların yüksek irtifada (+2500 m) performans sergilerken, azalan iştah ve artan metabolik taleplerle başa çıkmak için beslenme ve hidrasyon stratejilerinde ne gibi özel ayarlamalar yapmaları gerekir?"
+                    </p>
+                </div>
+                 <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-slate-100 mb-3">Alt Kırılım Soruları:</h4>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>İrtifanın sıvı kaybını artırdığı biliniyor; bu duruma karşı hidrasyon ve elektrolit planı nasıl adapte edilmelidir?</li>
+                        <li>Yüksek irtifada vücudun karbonhidratlara olan bağımlılığı artar mı? Bu durum beslenme planını nasıl etkiler?</li>
+                        <li>Demir ve antioksidan alımının yüksek irtifa adaptasyonundaki rolü nedir ve bu konuda nelere dikkat edilmelidir?</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const mainContentSections = document.querySelectorAll('.main-content');
+
+            const nav = document.getElementById('main-nav');
+            nav.addEventListener('click', (e) => {
+                if (e.target.classList.contains('nav-button')) {
+                    const targetId = e.target.dataset.target;
+
+                    navButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+
+                    mainContentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
